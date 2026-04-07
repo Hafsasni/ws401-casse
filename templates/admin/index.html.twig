@@ -1,0 +1,102 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>🛠️ Administration RE-SAVE</h1>
+            <span class="badge bg-info text-dark">Mode Administrateur</span>
+        </div>
+
+        <div class="row">
+            {# SECTION UTILISATEURS #}
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between align-items-center">
+                        Utilisateurs inscrits
+                        <span class="badge bg-light text-dark">{{ users|length }}</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Email</th>
+                                <th>Rôle</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for user in users %}
+                                <tr>
+                                    <td class="align-middle">{{ user.email }}</td>
+                                    <td class="align-middle">
+                                        {% for role in user.roles %}
+                                            <span class="badge bg-secondary small">{{ role }}</span>
+                                        {% endfor %}
+                                    </td>
+                                    <td class="text-end">
+                                        {# Empêcher de voir le bouton supprimer pour son propre compte #}
+                                        {% if user.email != app.user.userIdentifier %}
+                                            <a href="{{ path('admin_user_delete', {id: user.id}) }}"
+                                               class="btn btn-outline-danger btn-sm"
+                                               onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')">
+                                                🗑️
+                                            </a>
+                                        {% else %}
+                                            <small class="text-muted italic">Moi</small>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            {# SECTION PRODUITS #}
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+                        Tous les produits
+                        <span class="badge bg-light text-dark">{{ products|length }}</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prix</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for product in products %}
+                                <tr>
+                                    <td class="align-middle">
+                                        <strong>{{ product.name }}</strong><br>
+                                        <small class="text-muted">Par : {{ product.user.email }}</small>
+                                    </td>
+                                    <td class="align-middle">{{ product.price }} €</td>
+                                    <td class="text-end">
+                                        <a href="{{ path('admin_product_delete', {id: product.id}) }}"
+                                           class="btn btn-outline-danger btn-sm"
+                                           onclick="return confirm('Supprimer cette annonce définitivement ?')">
+                                            🗑️ Supprimer
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="3" class="text-center py-4 text-muted">Aucun produit en vente.</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

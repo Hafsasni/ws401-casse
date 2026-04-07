@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil - RE-SAVE{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-primary text-white p-4">
+                        <h2 class="mb-0">👤 Mon Espace Personnel</h2>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-4 text-center">
+                                {# Un avatar par défaut basé sur l'initiale de l'email #}
+                                <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 120px; height: 120px; font-size: 3rem; color: #0d6efd; border: 3px solid #0d6efd;">
+                                    {{ user.userIdentifier|first|upper }}
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <h4 class="text-dark">{{ user.userIdentifier }}</h4>
+                                <p class="text-muted mb-4">Membre de la communauté RE-SAVE</p>
+
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 ps-0">
+                                        <span class="text-muted">📧 Email</span>
+                                        <strong>{{ user.email }}</strong>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 ps-0">
+                                        <span class="text-muted">🛡️ Rôles</span>
+                                        <div>
+                                            {% for role in user.roles %}
+                                                <span class="badge bg-info text-dark small">{{ role }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white p-3 text-end border-0">
+                        <a href="{{ path('app_logout') }}" class="btn btn-outline-danger btn-sm">Se déconnecter</a>
+                    </div>
+                </div>
+
+                {# Optionnel : Liste des produits de l'utilisateur #}
+                <div class="card mt-4 shadow border-0">
+                    <div class="card-body">
+                        <h5 class="card-title">📦 Mes annonces en ligne</h5>
+                        <hr>
+                        {% if user.products is defined and user.products|length > 0 %}
+                            <div class="list-group list-group-flush">
+                                {% for product in user.products %}
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span>{{ product.name }}</span>
+                                        <span class="badge bg-primary rounded-pill">{{ product.price }} €</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text-muted mb-0">Vous n'avez pas encore posté de produits.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

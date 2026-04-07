@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des produits{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="text-primary">🥫 Aliments disponibles</h1>
+            <a href="{{ path('app_product_new') }}" class="btn btn-primary shadow-sm">
+                <i class="fas fa-plus"></i> Poster une annonce
+            </a>
+        </div>
+
+        <div class="row">
+            {% for product in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <h5 class="card-title fw-bold">{{ product.name }}</h5>
+                                <span class="badge bg-success text-white">{{ product.price }} €</span>
+                            </div>
+                            <p class="card-text text-muted mt-2">
+                                {{ product.description|slice(0, 100) }}...
+                            </p>
+                        </div>
+                        <div class="card-footer bg-white border-0 d-flex justify-content-around pb-3">
+                            <a href="{{ path('app_product_show', {'id': product.id}) }}" class="btn btn-outline-info btn-sm">Voir plus</a>
+                            <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn btn-outline-warning btn-sm">Modifier</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12 text-center py-5">
+                    <p class="h4 text-muted">Aucun aliment n'a été publié pour le moment.</p>
+                    <a href="{{ path('app_product_new') }}" class="btn btn-primary mt-3">Soyez le premier à partager !</a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
