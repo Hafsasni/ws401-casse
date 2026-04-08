@@ -29,6 +29,9 @@ class Product
     #[ORM\JoinColumn(nullable: false)]
     private ?User $user = null;
 
+    #[ORM\ManyToOne(inversedBy: 'products')]
+    private ?Tribu $tribu = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -78,6 +81,18 @@ class Product
     public function setUser(?User $user): static
     {
         $this->user = $user;
+
+        return $this;
+    }
+
+    public function getTribu(): ?Tribu
+    {
+        return $this->tribu;
+    }
+
+    public function setTribu(?Tribu $tribu): static
+    {
+        $this->tribu = $tribu;
 
         return $this;
     }

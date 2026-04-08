@@ -16,7 +16,7 @@ class AdminController extends AbstractController
     #[Route('/admin-custom', name: 'app_admin_custom')]
     public function index(ProductRepository $productRepo, UserRepository $userRepo): Response
     {
-        return $this->render('admin/index.html.twig', [
+        return $this->render('admin/list.html.twig', [
             'products' => $productRepo->findAll(),
             'users' => $userRepo->findAll(),
         ]);

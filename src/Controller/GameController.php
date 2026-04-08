@@ -14,7 +14,7 @@ final class GameController extends AbstractController
         // On définit le score du joueur
         $score = 150;
 
-        return $this->render('game/index.html.twig', [
+        return $this->render('game/liste.html.twig', [
             'controller_name' => 'GameController',
             'score' => $score,
         ]);

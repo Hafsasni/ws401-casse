@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Choisir mon Frigo{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="text-center mb-5">
+            <h1>🧊 Sélection du Frigo</h1>
+            <p class="text-muted">Veuillez entrer le code d'accès pour continuer.</p>
+        </div>
+
+        {% for message in app.flashes('danger') %}
+            <div class="alert alert-danger text-center">{{ message }}</div>
+        {% endfor %}
+
+        <div class="row justify-content-center">
+            {% for tribu in tribus %}
+                <div class="col-md-5 mb-4">
+                    <div class="card shadow p-4">
+                        <h2 class="text-center">{{ tribu.nom }}</h2>
+                        <hr>
+                        <form action="{{ path('app_tribu_verif', {id: tribu.id}) }}" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Code Secret :</label>
+                                <input type="password" name="password_frigo" class="form-control text-center" placeholder="••••" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">🔓 Déverrouiller</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
