@@ -5,7 +5,8 @@ namespace App\Entity;
 use App\Repository\ProductRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity; // Import important !
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Serializer\Annotation\Groups; // Import indispensable pour l'API
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
 #[UniqueEntity(fields: ['name'], message: 'Ce produit existe déjà dans votre frigo !')]
@@ -14,22 +15,28 @@ class Product
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(['product:read'])] // Autorise l'ID en JSON
     private ?int $id = null;
 
-    #[ORM\Column(length: 255, unique: true)] // "unique: true" ajouté ici
+    #[ORM\Column(length: 255, unique: true)]
+    #[Groups(['product:read'])] // Autorise le nom en JSON
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Groups(['product:read'])] // Autorise la description en JSON
     private ?string $description = null;
 
     #[ORM\Column]
+    #[Groups(['product:read'])] // Autorise le prix en JSON
     private ?float $price = null;
 
     #[ORM\ManyToOne(inversedBy: 'products')]
     #[ORM\JoinColumn(nullable: false)]
+    // On ne met pas de Group ici pour éviter d'envoyer tout l'utilisateur (sécurité)
     private ?User $user = null;
 
     #[ORM\ManyToOne(inversedBy: 'products')]
+    #[Groups(['product:read'])] // Autorise l'info de la tribu en JSON
     private ?Tribu $tribu = null;
 
     public function getId(): ?int
