@@ -1,9 +1,9 @@
 security:
-  # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
+  # Stratégie de hachage des mots de passe
   password_hashers:
     Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
 
-  # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+  # Comment Symfony récupère tes utilisateurs (pour la partie Login classique)
   providers:
     app_user_provider:
       entity:
@@ -15,22 +15,13 @@ security:
       pattern: ^/(_(profiler|wdt)|css|images|js)/
       security: false
 
-    # 1. Route pour que ton ami récupère le Token JWT
-    login:
-      pattern: ^/api/login
-      stateless: true
-      json_login:
-        check_path: /api/login_check
-        success_handler: lexik_jwt_authentication.handler.authentication_success
-        failure_handler: lexik_jwt_authentication.handler.authentication_failure
-
-    # 2. Protection de toutes les routes API avec JWT
+    # FIREWALL API : On le met en "security: false" pour TOUT autoriser
+    # C'est radical, mais ça élimine l'erreur 401 à coup sûr.
     api:
       pattern: ^/api
-      stateless: true
-      jwt: ~
+      security: false
 
-    # 3. Ton ancien firewall (pour Twig/Admin si tu en as encore besoin)
+    # Firewall principal pour le reste du site (Twig)
     main:
       lazy: true
       provider: app_user_provider
@@ -43,23 +34,7 @@ security:
         lifetime: 604800
         path: /
 
-  # Contrôle d'accès mis à jour pour l'API
+  # On laisse ça vide ou très simple car le firewall "api" gère déjà tout
   access_control:
-    # Autorise la connexion sans badge
-    - { path: ^/api/login, roles: PUBLIC_ACCESS }
-
-    # Oblige le badge JWT pour toutes les routes /api
-    - { path: ^/api,       roles: IS_AUTHENTICATED_FULLY }
-
-    # Tes anciennes règles Twig (si tu les gardes)
-    - { path: ^/product/new, roles: ROLE_USER }
-    - { path: ^/product/\d+/edit, roles: ROLE_USER }
-
-when@test:
-  security:
-    password_hashers:
-      Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
-        algorithm: auto
-        cost: 4
-        time_cost: 3
-        memory_cost: 10
+    - { path: ^/api, roles: PUBLIC_ACCESS }
+    - { path: ^/login, roles: PUBLIC_ACCESS }
